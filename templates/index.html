@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YOLOv8 Sign Language Detection</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #00e676;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            gap: 50px;
+        }
+
+        .video-container {
+            border: 5px solid #00e676;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        img {
+            width: 700px;
+        }
+
+        .prediction-box {
+            font-size: 150px;
+            font-weight: bold;
+            color: #00e676;
+            border: 5px solid #00e676;
+            padding: 40px;
+            border-radius: 20px;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Indian Sign Language Recognition in Real Time using YOLO NAS</h1>
+
+<div class="container">
+    <div class="video-container">
+        <img src="{{ url_for('video_feed') }}">
+    </div>
+
+    <div class="prediction-box" id="prediction">
+        -
+    </div>
+</div>
+
+<script>
+    function updatePrediction() {
+        fetch('/prediction')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('prediction').innerText = data.prediction;
+            });
+    }
+
+    setInterval(updatePrediction, 500);  // update every 0.5 sec
+</script>
+
+</body>
+</html>
